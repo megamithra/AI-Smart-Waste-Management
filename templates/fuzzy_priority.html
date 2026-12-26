@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Fuzzy Logic Priority</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .priority-container {
+            width: 90%;
+            max-width: 700px;
+            margin: 50px auto;
+        }
+
+        .priority-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+        }
+
+        .priority-card h1 {
+            color: #198754;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            text-align: center;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .check-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #198754;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .check-btn:hover {
+            background: #157347;
+        }
+
+        .result-box {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            background: #f1f8f4;
+            text-align: center;
+        }
+
+        .result-box h2 {
+            color: #198754;
+            margin-bottom: 10px;
+        }
+
+        .priority-result {
+            font-size: 30px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            text-decoration: none;
+            color: #198754;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <h2>♻ AI Smart Waste Management</h2>
+
+        <nav>
+
+            <a href="{{ url_for('home') }}">
+                Home
+            </a>
+
+            <a href="{{ url_for('prediction') }}">
+                Prediction
+            </a>
+
+            <a href="{{ url_for('route') }}">
+                Route
+            </a>
+
+            <a href="{{ url_for('dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('reports') }}">
+                Reports
+            </a>
+
+            <a href="{{ url_for('evaluation') }}">
+                Evaluation
+            </a>
+
+            <a href="{{ url_for('fuzzy_priority') }}">
+                Fuzzy Priority
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="priority-container">
+
+        <div class="priority-card">
+
+            <h1>
+                🧠 Fuzzy Logic Priority
+            </h1>
+
+            <p class="description">
+
+                Determine the waste collection priority
+                based on bin fill level and traffic condition.
+
+            </p>
+
+
+            <!-- FORM -->
+
+            <form method="POST"
+                  action="{{ url_for('fuzzy_priority') }}">
+
+
+                <div class="form-group">
+
+                    <label for="fill">
+                        Bin Fill Level (%)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="fill"
+                        name="fill"
+                        min="0"
+                        max="100"
+                        placeholder="Example: 95"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="traffic">
+                        Traffic Condition
+                    </label>
+
+                    <select
+                        id="traffic"
+                        name="traffic"
+                        required
+                    >
+
+                        <option value="">
+                            Select Traffic
+                        </option>
+
+                        <option value="Low">
+                            Low
+                        </option>
+
+                        <option value="Medium">
+                            Medium
+                        </option>
+
+                        <option value="High">
+                            High
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="check-btn"
+                >
+
+                    Check Priority
+
+                </button>
+
+            </form>
+
+
+            {% if priority %}
+
+            <div class="result-box">
+
+                <h2>
+                    Priority Result
+                </h2>
+
+                <div class="priority-result">
+
+                    {{ priority }}
+
+                </div>
+
+                <p>
+
+                    Fill Level:
+                    <strong>{{ fill }}%</strong>
+
+                    <br>
+
+                    Traffic:
+                    <strong>{{ traffic }}</strong>
+
+                </p>
+
+            </div>
+
+            {% endif %}
+
+
+            <a
+                href="{{ url_for('home') }}"
+                class="back-btn"
+            >
+
+                ← Back to Home
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Waste Management Report</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+    <h2>♻ AI Smart Waste Management</h2>
+
+    <nav>
+
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/prediction">Prediction</a>
+        <a href="/route">Route</a>
+        <a href="/reports">Reports</a>
+
+    </nav>
+
+</header>
+
+
+<div class="hero">
+
+    <h1>📊 Waste Management Report</h1>
+
+    <div class="features">
+
+        <div class="card">
+
+            <h3>Total Smart Bins</h3>
+
+            <h2>{{ total_bins }}</h2>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Collection Required</h3>
+
+            <h2>{{ collection_required }}</h2>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Collection Not Required</h3>
+
+            <h2>{{ collection_not_required }}</h2>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>High Priority</h3>
+
+            <h2>{{ high_priority }}</h2>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Medium Priority</h3>
+
+            <h2>{{ medium_priority }}</h2>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Low Priority</h3>
+
+            <h2>{{ low_priority }}</h2>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Optimized Distance</h3>
+
+            <h2>{{ total_distance }} km</h2>
+
+        </div>
+
+    </div>
+
+
+    <br><br>
+
+
+    <div class="card">
+
+        <h2>🚛 Optimized Collection Route</h2>
+
+        <p>
+
+            {% for location in route %}
+
+                {{ location }}
+
+                {% if not loop.last %}
+
+                    →
+
+                {% endif %}
+
+            {% endfor %}
+
+        </p>
+
+    </div>
+
+
+    <br><br>
+
+
+    <h2>Waste Fill Level Distribution</h2>
+
+    <img
+        src="{{ url_for(
+            'static',
+            filename='charts/fill_level_chart.png'
+        ) }}"
+        width="650"
+    >
+
+
+    <br><br>
+
+
+    <h2>Waste Type Distribution</h2>
+
+    <img
+        src="{{ url_for(
+            'static',
+            filename='charts/waste_type_chart.png'
+        ) }}"
+        width="500"
+    >
+
+
+</div>
+
+</body>
+
+</html>

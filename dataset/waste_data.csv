@@ -1,0 +1,11 @@
+Bin_ID,Location,Fill_Level,Waste_Type,Traffic,Collection_Required
+B001,Area A,95,Organic,Low,Yes
+B002,Area B,45,Plastic,High,No
+B003,Area C,80,Mixed,Medium,Yes
+B004,Area D,20,Organic,Low,No
+B005,Area E,70,Plastic,Medium,Yes
+B006,Area F,55,Mixed,High,No
+B007,Area G,90,Organic,Low,Yes
+B008,Area H,35,Plastic,Medium,No
+B009,Area I,85,Mixed,Low,Yes
+B010,Area J,60,Organic,High,No

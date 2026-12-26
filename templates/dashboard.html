@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Smart Waste Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .dashboard-container {
+            width: 95%;
+            margin: auto;
+            padding: 30px 0;
+        }
+
+        .dashboard-title {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .summary {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .summary-card {
+            width: 190px;
+            min-height: 120px;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        .summary-card h3 {
+            margin-bottom: 15px;
+            color: #198754;
+        }
+
+        .summary-card h2 {
+            font-size: 32px;
+            margin: 0;
+            color: #111;
+        }
+
+        .summary-card p {
+            margin: 5px;
+        }
+
+
+        /* =====================================
+           TABLE
+        ===================================== */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 25px;
+        }
+
+        .dashboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .dashboard-table th {
+            background: #198754;
+            color: white;
+            padding: 14px;
+        }
+
+        .dashboard-table td {
+            padding: 13px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .dashboard-table tr:hover {
+            background: #f5f5f5;
+        }
+
+
+        /* =====================================
+           FILL BAR
+        ===================================== */
+
+        .fill-container {
+            width: 120px;
+            height: 16px;
+            background: #ddd;
+            border-radius: 10px;
+            margin: 7px auto;
+            overflow: hidden;
+        }
+
+        .fill-bar {
+            height: 100%;
+            border-radius: 10px;
+        }
+
+
+        /* =====================================
+           PRIORITY
+        ===================================== */
+
+        .priority-high {
+            background: #dc3545;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+
+        .priority-medium {
+            background: #ffc107;
+            color: black;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+
+        .priority-low {
+            background: #198754;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+
+
+        /* =====================================
+           STATUS
+        ===================================== */
+
+        .status-required {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .status-not-required {
+            color: #198754;
+            font-weight: bold;
+        }
+
+
+        /* =====================================
+           CHARTS
+        ===================================== */
+
+        .charts {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .chart-box {
+            background: white;
+            margin: 30px auto;
+            padding: 25px;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .chart-box img {
+            max-width: 100%;
+            height: auto;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header>
+
+    <h2>♻ AI Smart Waste Management</h2>
+
+    <nav>
+
+        <a href="{{ url_for('home') }}">
+            Home
+        </a>
+
+        <a href="{{ url_for('prediction') }}">
+            Prediction
+        </a>
+
+        <a href="{{ url_for('route') }}">
+            Route
+        </a>
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('reports') }}">
+            Reports
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =========================================
+     DASHBOARD
+========================================= -->
+
+<div class="dashboard-container">
+
+
+    <h1 class="dashboard-title">
+        📊 Smart Waste Management Dashboard
+    </h1>
+
+
+    <!-- =====================================
+         SUMMARY CARDS
+    ===================================== -->
+
+    <div class="summary">
+
+
+        <div class="summary-card">
+
+            <h3>Total Smart Bins</h3>
+
+            <h2>
+                {{ total_bins }}
+            </h2>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <h3>Collection Required</h3>
+
+            <h2>
+                {{ collection_required }}
+            </h2>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <h3>Collection Not Required</h3>
+
+            <h2>
+                {{ collection_not_required }}
+            </h2>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <h3>🔴 High Priority</h3>
+
+            <h2>
+                {{ high_priority }}
+            </h2>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <h3>🟡 Medium Priority</h3>
+
+            <h2>
+                {{ medium_priority }}
+            </h2>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <h3>🟢 Low Priority</h3>
+
+            <h2>
+                {{ low_priority }}
+            </h2>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <h3>🚛 Optimized Distance</h3>
+
+            <h2>
+                {{ total_distance }}
+            </h2>
+
+            <p>km</p>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =====================================
+         BIN TABLE
+    ===================================== -->
+
+    <h2 class="dashboard-title">
+        🗑 Bin-wise Waste Status
+    </h2>
+
+
+    <div class="table-wrapper">
+
+        <table class="dashboard-table">
+
+
+            <thead>
+
+                <tr>
+
+                    <th>Bin ID</th>
+
+                    <th>Location</th>
+
+                    <th>Fill Level</th>
+
+                    <th>Waste Type</th>
+
+                    <th>Traffic</th>
+
+                    <th>Priority</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+
+            {% for bin in bins %}
+
+                <tr>
+
+
+                    <!-- BIN ID -->
+
+                    <td>
+
+                        <strong>
+                            {{ bin.bin_id }}
+                        </strong>
+
+                    </td>
+
+
+                    <!-- LOCATION -->
+
+                    <td>
+                        {{ bin.location }}
+                    </td>
+
+
+                    <!-- FILL -->
+
+                    <td>
+
+                        <strong>
+                            {{ bin.fill }}%
+                        </strong>
+
+
+                        <div class="fill-container">
+
+                            <div
+                                class="fill-bar"
+                                style="
+                                width: {{ bin.fill }}%;
+                                background:
+                                {% if bin.fill >= 90 %}
+                                    #dc3545
+                                {% elif bin.fill >= 70 %}
+                                    #ffc107
+                                {% else %}
+                                    #198754
+                                {% endif %}
+                                ">
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- WASTE -->
+
+                    <td>
+                        {{ bin.waste }}
+                    </td>
+
+
+                    <!-- TRAFFIC -->
+
+                    <td>
+                        {{ bin.traffic }}
+                    </td>
+
+
+                    <!-- PRIORITY -->
+
+                    <td>
+
+
+                        {% if "High" in bin.priority %}
+
+                            <span class="priority-high">
+                                🔴 High
+                            </span>
+
+
+                        {% elif "Medium" in bin.priority %}
+
+                            <span class="priority-medium">
+                                🟡 Medium
+                            </span>
+
+
+                        {% else %}
+
+                            <span class="priority-low">
+                                🟢 Low
+                            </span>
+
+                        {% endif %}
+
+
+                    </td>
+
+
+                    <!-- STATUS -->
+
+                    <td>
+
+
+                        {% if bin.status == "Collection Required" %}
+
+                            <span class="status-required">
+                                🚛 Collection Required
+                            </span>
+
+
+                        {% else %}
+
+                            <span class="status-not-required">
+                                ✅ Not Required
+                            </span>
+
+                        {% endif %}
+
+
+                    </td>
+
+
+                </tr>
+
+            {% endfor %}
+
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+
+    <!-- =====================================
+         CHARTS
+    ===================================== -->
+
+    <div class="charts">
+
+
+        <h2>
+            📈 Waste Analytics
+        </h2>
+
+
+        <!-- FILL LEVEL -->
+
+        <div class="chart-box">
+
+            <h3>
+                Waste Fill Level Distribution
+            </h3>
+
+            <img
+                src="{{ url_for(
+                    'static',
+                    filename='charts/fill_level_chart.png'
+                ) }}"
+                alt="Waste Fill Level Chart">
+
+        </div>
+
+
+        <!-- WASTE TYPE -->
+
+        <div class="chart-box">
+
+            <h3>
+                Waste Type Distribution
+            </h3>
+
+            <img
+                src="{{ url_for(
+                    'static',
+                    filename='charts/waste_type_chart.png'
+                ) }}"
+                alt="Waste Type Chart">
+
+        </div>
+
+
+        <!-- COLLECTION TREND -->
+
+        <div class="chart-box">
+
+            <h3>
+                Collection Trend
+            </h3>
+
+            <img
+                src="{{ url_for(
+                    'static',
+                    filename='charts/collection_trend_chart.png'
+                ) }}"
+                alt="Collection Trend Chart">
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

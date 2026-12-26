@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Optimized Route</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================
+     HEADER
+===================================== -->
+
+<header>
+
+    <h2>♻ AI Smart Waste Management</h2>
+
+    <nav>
+
+        <a href="/">Home</a>
+
+        <a href="/dashboard">Dashboard</a>
+
+        <a href="/prediction">Prediction</a>
+
+        <a href="/route">Route</a>
+
+    </nav>
+
+</header>
+
+
+<!-- =====================================
+     MAIN CONTENT
+===================================== -->
+
+<div class="hero">
+
+
+    <h1>🚛 Optimized Waste Collection Route</h1>
+
+
+    <!-- =================================
+         ROUTE INFORMATION
+    ================================== -->
+
+    <div class="card">
+
+        <h2>Best Route</h2>
+
+        <h3>
+
+            {% for location in route %}
+
+                {{ location }}
+
+                {% if not loop.last %}
+
+                    → 
+
+                {% endif %}
+
+            {% endfor %}
+
+        </h3>
+
+    </div>
+
+
+    <br>
+
+
+    <!-- =================================
+         TOTAL DISTANCE
+    ================================== -->
+
+    <div class="card">
+
+        <h2>Total Distance</h2>
+
+        <h2>
+
+            {{ distance }} km
+
+        </h2>
+
+    </div>
+
+
+    <br><br>
+
+
+    <!-- =================================
+         INTERACTIVE MAP
+    ================================== -->
+
+    <h2>🗺️ Interactive Route Map</h2>
+
+
+    <iframe
+
+        src="{{ url_for(
+            'static',
+            filename='maps/route_map.html'
+        ) }}"
+
+        width="100%"
+
+        height="600"
+
+        style="
+            border: none;
+            border-radius: 10px;
+        ">
+
+    </iframe>
+
+
+</div>
+
+
+</body>
+
+</html>

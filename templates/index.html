@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Smart Waste Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+    <!-- ================================================= -->
+    <!-- NAVIGATION BAR -->
+    <!-- ================================================= -->
+
+    <header>
+
+        <h2>♻ AI Smart Waste Management</h2>
+
+        <nav>
+
+            <a href="{{ url_for('home') }}">
+                Home
+            </a>
+
+            <a href="{{ url_for('prediction') }}">
+                Prediction
+            </a>
+
+            <a href="{{ url_for('fuzzy_priority') }}">
+                Fuzzy Priority
+            </a>
+
+            <a href="{{ url_for('route') }}">
+                Route
+            </a>
+
+            <a href="{{ url_for('dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('reports') }}">
+                Reports
+            </a>
+
+            <a href="{{ url_for('evaluation') }}">
+                Evaluation
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ================================================= -->
+    <!-- MAIN CONTENT -->
+    <!-- ================================================= -->
+
+    <main>
+
+        <h1>
+            Smart Waste Collection System
+        </h1>
+
+
+        <p>
+
+            AI Powered Waste Collection & Route Optimization
+            using Machine Learning, Fuzzy Logic and Genetic Algorithm
+
+        </p>
+
+
+
+        <!-- ================================================= -->
+        <!-- EXPLORE PROJECT -->
+        <!-- ================================================= -->
+
+        <a href="{{ url_for('dashboard') }}">
+
+            <button class="btn">
+
+                Explore Project
+
+            </button>
+
+        </a>
+
+
+
+        <!-- ================================================= -->
+        <!-- FEATURE CARDS -->
+        <!-- ================================================= -->
+
+        <div class="features">
+
+
+            <!-- ================================================= -->
+            <!-- MACHINE LEARNING -->
+            <!-- ================================================= -->
+
+            <div class="card">
+
+                <h3>
+                    Machine Learning
+                </h3>
+
+
+                <p>
+
+                    Predict waste collection requirement
+                    using AI.
+
+                </p>
+
+
+                <a href="{{ url_for('prediction') }}">
+
+                    <button class="btn">
+
+                        Try Prediction
+
+                    </button>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+            <!-- FUZZY LOGIC -->
+            <!-- ================================================= -->
+
+            <div class="card">
+
+                <h3>
+                    Fuzzy Logic
+                </h3>
+
+
+                <p>
+
+                    Smart priority decision based on
+                    bin fill level and traffic.
+
+                </p>
+
+
+                <a href="{{ url_for('fuzzy_priority') }}">
+
+                    <button class="btn">
+
+                        Check Priority
+
+                    </button>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+            <!-- GENETIC ALGORITHM -->
+            <!-- ================================================= -->
+
+            <div class="card">
+
+                <h3>
+                    Genetic Algorithm
+                </h3>
+
+
+                <p>
+
+                    Find an optimized waste collection
+                    route.
+
+                </p>
+
+
+                <a href="{{ url_for('route') }}">
+
+                    <button class="btn">
+
+                        View Route
+
+                    </button>
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+
+</body>
+
+</html>

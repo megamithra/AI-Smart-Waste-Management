@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ML Model Evaluation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f8;
+            color: #222;
+        }
+
+        .header {
+            background: #1f2937;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .value {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 14px;
+            text-align: center;
+        }
+
+        th {
+            background: #1f2937;
+            color: white;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 12px 20px;
+            background: #1f2937;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .back-button:hover {
+            background: #374151;
+        }
+
+        @media (max-width: 800px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>🤖 ML Model Evaluation</h1>
+        <p>Decision Tree Classifier Performance</p>
+    </div>
+
+    <div class="container">
+
+        <!-- MODEL INFORMATION -->
+
+        <div class="section">
+
+            <h2>Model Information</h2>
+
+            <p>
+                <strong>Algorithm:</strong>
+                Decision Tree Classifier
+            </p>
+
+            <p>
+                <strong>Dataset:</strong>
+                Waste Management Dataset
+            </p>
+
+            <p>
+                <strong>Dataset Size:</strong>
+                10 Records
+            </p>
+
+            <p>
+                <strong>Validation:</strong>
+                Leave-One-Out Cross Validation
+            </p>
+
+        </div>
+
+
+        <!-- PERFORMANCE CARDS -->
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>Accuracy</h3>
+
+                <div class="value">
+                    {{ accuracy }}%
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Precision</h3>
+
+                <div class="value">
+                    {{ precision }}%
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Recall</h3>
+
+                <div class="value">
+                    {{ recall }}%
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>F1 Score</h3>
+
+                <div class="value">
+                    {{ f1 }}%
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONFUSION MATRIX -->
+
+        <div class="section">
+
+            <h2>Confusion Matrix</h2>
+
+            <table>
+
+                <tr>
+
+                    <th></th>
+
+                    <th>Predicted: No</th>
+
+                    <th>Predicted: Yes</th>
+
+                </tr>
+
+
+                <tr>
+
+                    <th>Actual: No</th>
+
+                    <td>{{ cm[0][0] }}</td>
+
+                    <td>{{ cm[0][1] }}</td>
+
+                </tr>
+
+
+                <tr>
+
+                    <th>Actual: Yes</th>
+
+                    <td>{{ cm[1][0] }}</td>
+
+                    <td>{{ cm[1][1] }}</td>
+
+                </tr>
+
+            </table>
+
+        </div>
+
+
+        <!-- SUMMARY -->
+
+        <div class="section">
+
+            <h2>Evaluation Summary</h2>
+
+            <p>
+                The Decision Tree model achieved an accuracy of
+                <strong>{{ accuracy }}%</strong>
+                using Leave-One-Out Cross Validation.
+            </p>
+
+            <p>
+                The evaluation metrics are calculated dynamically
+                from the project dataset and model predictions.
+            </p>
+
+        </div>
+
+
+        <a href="/" class="back-button">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</body>
+
+</html>
